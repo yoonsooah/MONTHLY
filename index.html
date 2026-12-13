@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MONTHLY — Selected Issues</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="is-loading">
+
+  <!-- ❶ Logo Reveal -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="big-logo" id="bigLogo"></div>
+    <button class="enter-hint" id="enterHint" tabindex="-1">
+      <span class="hint-desk">Scroll to enter</span><span class="hint-mob">Swipe up to enter</span>
+      <i class="hint-line"></i>
+    </button>
+    <div class="loader-foot">
+      <span>Loading <b id="pct">0%</b></span>
+      <span class="muted">Monthly lifestyle newsletter · Vol.01 – 12</span>
+    </div>
+  </div>
+
+  <!-- 월별 썸네일 영상 배경 (app.js의 VIDEOS에 경로를 넣으면 재생) -->
+  <div class="bg" id="bg" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="hd">
+    <a href="#" class="logo" id="logo" aria-label="MONTHLY — 인트로 다시 보기">MONTHLY</a>
+    <span class="hd-sub">SELECTED ISSUES</span>
+    <nav class="hd-nav" aria-label="메뉴">
+      <a href="#" data-soon="Issue">Issue</a>, <a href="#" data-soon="Story">Story</a>, <a href="#" data-soon="Archive">Archive</a>
+    </nav>
+    <span class="hd-idx roll" id="idx" aria-hidden="true"></span>
+    <div class="hd-dday" aria-label="디데이">
+      <span><span class="muted">New Year <span class="dd-year">2027</span></span>&nbsp;&nbsp;<b class="dd-y">D-00</b></span>
+      <span><span class="muted">Next Issue · <span class="dd-month">Jan</span></span>&nbsp;&nbsp;<b class="dd-m">D-00</b></span>
+    </div>
+    <div class="hd-right">
+      <button class="bk-open" data-bucket-open>Bucket List <b class="bk-count">0</b></button>
+      <a href="#" data-soon="Subscribe">Subscribe</a>
+    </div>
+  </header>
+
+  <!-- 1~12월 열람 -->
+  <main class="stage" id="stage">
+    <button class="dash dash-l" data-dir="-1" aria-label="이전 달"></button>
+    <div class="title-row">
+      <button class="br br-l" data-dir="-1" aria-label="이전 달">[</button>
+      <h1 class="title roll" id="title" aria-live="polite"></h1>
+      <button class="br br-r" data-dir="1" aria-label="다음 달">]</button>
+    </div>
+    <button class="dash dash-r" data-dir="1" aria-label="다음 달"></button>
+  </main>
+
+  <button class="pill" id="pill">
+    <span class="pill-name" id="pillName">January Issue</span>
+    <span>Discover <span class="plus">+</span></span>
+  </button>
+
+  <button class="sound" id="soundBtn" aria-pressed="true">
+    <i class="bars" aria-hidden="true"><b></b><b></b><b></b></i><span id="soundLabel">Sound On</span>
+  </button>
+
+
+  <!-- 이슈 페이지 (각 달 화면에서 Discover + 를 누르면 열림 · 내용은 app.js의 ISSUE 데이터로 그림) -->
+  <article class="issue" id="issue" aria-label="MONTHLY 이슈" hidden>
+    <header class="is-hd" id="isHd">
+      <button class="logo is-logo" data-close>MONTHLY</button>
+      <span class="hd-sub" id="isSub">ISSUE 12 — DECEMBER</span>
+      <nav class="hd-nav" id="isNav" aria-label="이번 호 메뉴"></nav>
+      <div class="hd-dday">
+        <span><span class="muted">New Year <span class="dd-year">2027</span></span>&nbsp;&nbsp;<b class="dd-y">D-00</b></span>
+        <span><span class="muted">Next Issue · <span class="dd-month">Jan</span></span>&nbsp;&nbsp;<b class="dd-m">D-00</b></span>
+      </div>
+      <div class="hd-right">
+        <button class="bk-open" data-bucket-open>Bucket List <b class="bk-count">0</b></button>
+        <button data-close>← All Issues</button>
+      </div>
+    </header>
+
+    <!-- Hero: 달마다 다른 인터랙션 (12월은 뒤의 영상이 비침) -->
+    <section class="is-hero" id="is-top">
+      <canvas class="is-fx" id="isFx" aria-hidden="true"></canvas>
+      <span class="is-motif" id="isMotif" aria-hidden="true"></span>
+      <p class="is-vol" id="isVol">Vol.12</p>
+      <div class="is-title-row">
+        <span class="is-br">[</span><h2 class="is-title roll" id="isTitle"></h2><span class="is-br">]</span>
+      </div>
+      <p class="is-hint" id="isHint"></p>
+      <div class="is-hero-foot">
+        <button class="is-sound" id="isSound">Sound On</button>
+        <a href="#is-letter" data-jump class="is-scroll">Scroll ↓</a>
+        <span class="is-count" aria-hidden="true">01 / 06</span>
+      </div>
+    </section>
+
+    <div class="is-body" id="isBody"></div>
+  </article>
+
+  <!-- 상세 화면: 장소 지도 · 데이트 상세 · 스토리 상세 -->
+  <aside class="depth" id="depth" role="dialog" aria-modal="true" aria-label="상세 화면" hidden>
+    <div class="dp-bar">
+      <div class="dp-crumb"><button class="logo dp-logo" data-dp-close-all>MONTHLY</button><span id="dpCrumb"></span></div>
+      <button class="dp-close" data-dp-close>Close <span aria-hidden="true">✕</span></button>
+    </div>
+    <div class="dp-view" id="dpView"></div>
+  </aside>
+
+  <!-- 버킷리스트 · 폴라로이드 벽 (상단 Bucket List 메뉴로 열림) -->
+  <aside class="bucket" id="bucket" role="dialog" aria-modal="true" aria-label="My Bucket List" hidden>
+    <header class="bk-hd" id="bkHd">
+      <button class="logo" data-bk-close>MONTHLY</button>
+      <span class="bk-crumb" id="bkCrumb">My Bucket List</span>
+      <button class="dp-close" id="bkClose" data-bk-close>Close <span aria-hidden="true">✕</span></button>
+    </header>
+
+    <section class="bk-hero">
+      <p class="bk-vol">Monthly · 2026 Bucket List</p>
+      <div class="bk-title"><span>[</span><h2>Bucket List</h2><span>]</span></div>
+      <p class="bk-lead">달마다 추천한 장소 · 데이트 · 해 보기를 담아 두고, 해낸 날 인증샷을 올려 보세요.<br>사진이 하나씩 걸리면서 나만의 폴라로이드 벽이 완성돼요.</p>
+      <div class="bk-stats" id="bkStats"></div>
+      <div class="bk-bar" id="bkBar" aria-hidden="true"><i></i></div>
+      <nav class="bk-jumps"><a href="#bk-wall" data-bk-jump="bk-wall">01 Polaroid Wall</a><a href="#bk-list" data-bk-jump="bk-list">02 My List</a><a href="#bk-pick" data-bk-jump="bk-pick">03 Pick</a></nav>
+    </section>
+
+    <section class="bk-sec" id="bk-wall">
+      <div class="bk-label"><span>01</span><span>Polaroid Wall</span></div>
+      <div class="bk-wall" id="bkWall"></div>
+      <p class="bk-note-s">사진과 목록은 이 브라우저에만 저장돼요. 다른 기기에서는 보이지 않아요.</p>
+    </section>
+
+    <section class="bk-sec" id="bk-list">
+      <div class="bk-label"><span>02</span><span>My List</span></div>
+      <div class="bk-filter" role="group" aria-label="목록 보기"><button data-bk-filter="all">전체</button><button data-bk-filter="todo">남은 것</button><button data-bk-filter="done">완료</button></div>
+      <ol class="bk-list" id="bkList"></ol>
+    </section>
+
+    <section class="bk-sec" id="bk-pick">
+      <div class="bk-label"><span>03</span><span>Pick</span></div>
+      <div class="bk-months" id="bkMonths"></div>
+      <div class="bk-pick-head" id="bkPickHead"></div>
+      <div class="bk-cards" id="bkCards"></div>
+    </section>
+
+    <input type="file" id="bkFile" accept="image/*" hidden>
+    <div class="bk-lb" id="bkLb" hidden>
+      <div class="bk-lb-in" role="dialog" aria-label="인증샷 크게 보기">
+        <button class="dp-close bk-lb-x" id="bkLbClose">Close <span aria-hidden="true">✕</span></button>
+        <div class="bk-lb-body" id="bkLbBody"></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
