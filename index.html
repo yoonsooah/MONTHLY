@@ -4,9 +4,94 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MONTHLY — Selected Issues</title>
-  <link rel="stylesheet" href="./style.css?v=20261214b">
+  <link rel="stylesheet" href="./style.css?v=20261215a">
 </head>
 <body class="is-loading">
+
+  <!-- 상단 고정 내비게이션 (메인 홈으로) — 제공된 컴포넌트 코드를 그대로 사용, 바깥 틀만 화면 너비 전체로 채움 -->
+  <div class="topnav-bar">
+  <back-navigation fallback="https://choseyeon0626.github.io/year_end_PresentProject/"></back-navigation>
+
+  <script>
+    class BackNavigation extends HTMLElement {
+      connectedCallback() {
+        if (this.shadowRoot) return;
+
+        const root = this.attachShadow({ mode: "open" });
+        root.innerHTML = `
+          <style>
+            :host {
+              display: flex;
+              width: 100%;
+              max-width: 402px;
+              height: 44px;
+              align-items: center;
+              gap: 4px;
+            }
+
+            button {
+              display: flex;
+              width: 44px;
+              height: 44px;
+              flex: 0 0 44px;
+              align-items: center;
+              justify-content: center;
+              padding: 0;
+              border: 0;
+              border-radius: 50%;
+              color: #1f1f1f;
+              background: transparent;
+              cursor: pointer;
+              -webkit-tap-highlight-color: transparent;
+              font: inherit;
+              font-size: 14px;
+            }
+
+            button:hover {
+              background: #dedede;
+            }
+
+            button:focus-visible {
+              outline: 2px solid currentColor;
+              outline-offset: 2px;
+            }
+
+            button svg {
+              display: block;
+              width: 44px;
+              height: 44px;
+              flex: 0 0 44px;
+            }
+
+            .label {
+              white-space: nowrap;
+              color: #1f1f1f;
+              font-size: 14px;
+            }
+
+            @media (prefers-reduced-motion: no-preference) {
+              button {
+                transition: background-color 150ms ease;
+              }
+            }
+          </style>
+          <button type="button" aria-label="메인 홈으로 이동">
+            <svg viewBox="0 0 44 44" fill="none" aria-hidden="true">
+              <path d="M26 30L18 22L26 14" stroke="#1F1F1F" stroke-width="1.66667" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <span class="label">메인 홈으로</span>
+        `;
+
+        root.querySelector("button").addEventListener("click", () => {
+          window.location.assign(this.getAttribute("fallback") || "/");
+        });
+      }
+    }
+
+    customElements.define("back-navigation", BackNavigation);
+  </script>
+  </div>
 
   <!-- ❶ Logo Reveal -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -154,6 +239,6 @@
 
   <div class="toast" id="toast" role="status"></div>
 
-  <script src="./app.js?v=20261214b"></script>
+  <script src="./app.js?v=20261215a"></script>
 </body>
 </html>

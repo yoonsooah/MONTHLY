@@ -29,6 +29,14 @@
 | November | #E0B21B | 은행잎 | 〃 |
 | December | #C8202F | 눈 | 〃 |
 
+## Top Nav (상단 고정 내비게이션 · 메인 홈으로)
+| 이름 | HEX | 용도 |
+|---|---|---|
+| Nav Background | #FFFFFF | 화면 너비 전체를 채우는 바 배경 |
+| Nav Border | #E5E5E5 | 바 아래 구분선 |
+| Nav Icon · Text | #1F1F1F | 뒤로 가기 아이콘, "메인 홈으로" (컴포넌트 기본값) |
+| Nav Hover | #DEDEDE | 버튼 hover (컴포넌트 기본값) |
+
 ## Bucket Wall (버킷리스트 폴라로이드 벽)
 | 이름 | HEX | 용도 |
 |---|---|---|

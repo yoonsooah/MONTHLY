@@ -1,6 +1,9 @@
 /* MONTHLY — Hero (Logo Reveal + Selected Issues)
    컬러는 design.md와 같은 값을 :root 변수로 사용 */
 :root {
+  --nav-h: 44px;
+  --nav-bg: #FFFFFF;
+  --nav-border: #E5E5E5;
   --wall: #ECE7DF;
   --twine: #8A6A48;
   --pin: #CFAE84;
@@ -861,3 +864,14 @@ a { color: inherit; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; transition-delay: 0s !important; }
 }
+
+/* =========================================================
+   상단 고정 내비게이션 (메인 홈으로)
+   화면 너비 전체를 채우는 흰 바. 사이트의 모든 화면은 바 아래(44px)부터 시작해요.
+   ========================================================= */
+.topnav-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--nav-h);
+  display: flex; align-items: center; padding: 0 max(4px, calc(var(--pad) - 12px));
+  background: var(--nav-bg); border-bottom: 1px solid var(--nav-border); }
+.loader, .stage, .bg, .hd, .is-hd, .issue, .depth, .bucket, .bk-lb { top: var(--nav-h); }
+.is-hero { height: calc(100vh - var(--nav-h)); height: calc(100dvh - var(--nav-h)); }
+.dp-b-img { height: calc(100vh - var(--nav-h)); }
